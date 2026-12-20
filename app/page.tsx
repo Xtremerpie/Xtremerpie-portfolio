@@ -186,12 +186,6 @@ export default function Portfolio() {
             Explore Projects
           </a>
 
-          <a
-            href="https://x.com/Xtremerpie"
-            className="px-8 py-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 hover:scale-110 transition-all duration-300"
-          >
-            Update Soon
-          </a>
         </div>
       </section>
 
@@ -457,7 +451,14 @@ export default function Portfolio() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 py-8 text-center text-gray-400 backdrop-blur-md bg-white/5">
+      <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center text-gray-400 backdrop-blur-md bg-white/5">
+        <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">Explore More</p>
+        <div className="mb-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://xtremerpie-workspace.vercel.app/" target="_blank" rel="noreferrer" className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-5 py-3 text-cyan-200 transition hover:bg-cyan-400 hover:text-black">🚀 Workspace & Downloads ↗</a>
+          <a href="https://kisaan-shield.vercel.app/" target="_blank" rel="noreferrer" className="rounded-xl border border-green-400/20 bg-green-400/10 px-5 py-3 text-green-200 transition hover:bg-green-400 hover:text-black">🌾 KISAAN SHIELD ↗</a>
+          <a href="https://github.com/Xtremerpie" target="_blank" rel="noreferrer" className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-gray-200 transition hover:bg-white/15">🐙 GitHub ↗</a>
+          <a href="https://x.com/Xtremerpie" target="_blank" rel="noreferrer" className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-gray-200 transition hover:bg-white/15">✖️ X ↗</a>
+        </div>
         <p>© 2026 Xtremerpie — Built with React & Tailwind CSS</p>
       </footer>
     </div>
