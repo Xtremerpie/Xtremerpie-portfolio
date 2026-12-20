@@ -91,15 +91,14 @@ export default function Portfolio() {
   return (
     <div
       className="min-h-screen bg-black text-white overflow-hidden relative selection:bg-cyan-400 selection:text-black"
-      style={{ cursor: 'none' }}
     >
       {/* Custom cursor */}
       <div
-        className="pointer-events-none fixed z-[100] w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.95)] transition-transform duration-75"
+        className="pointer-events-none fixed z-[100] hidden md:block w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.95)] transition-transform duration-75"
         style={{ left: cursor.x - 8, top: cursor.y - 8 }}
       />
       <div
-        className="pointer-events-none fixed z-[99] w-10 h-10 rounded-full border border-cyan-400/50 transition-all duration-150"
+        className="pointer-events-none fixed z-[99] hidden md:block w-10 h-10 rounded-full border border-cyan-400/50 transition-all duration-150"
         style={{ left: cursor.x - 20, top: cursor.y - 20 }}
       />
 
@@ -117,7 +116,13 @@ export default function Portfolio() {
           XTREMERPIE
         </h1>
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-4">
+          <a
+            href="https://xtremerpie-workspace.vercel.app/"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-500 text-black font-extrabold shadow-[0_0_28px_rgba(34,211,238,0.45)] hover:scale-105 transition-all duration-300 ring-2 ring-cyan-200/30"
+          >
+            🚀 Workspace & Downloads
+          </a>
           <a
             href="https://github.com/Xtremerpie"
             target="_blank"
@@ -167,6 +172,14 @@ export default function Portfolio() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-5">
           <a
+            href="https://xtremerpie-workspace.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-300 to-blue-500 text-black font-extrabold hover:scale-110 transition-all duration-300 shadow-[0_0_40px_rgba(34,211,238,0.55)] ring-2 ring-cyan-200/30"
+          >
+            🚀 Open Workspace & Downloads
+          </a>
+          <a
             href="https://github.com/Xtremerpie"
             className="px-8 py-4 rounded-2xl bg-cyan-400 text-black font-bold hover:scale-110 transition-all duration-300 shadow-[0_0_40px_rgba(34,211,238,0.6)]"
           >
@@ -180,6 +193,30 @@ export default function Portfolio() {
             Update Soon
           </a>
         </div>
+      </section>
+
+      {/* Workspace spotlight */}
+      <section className="relative z-10 px-6 pb-24 max-w-7xl mx-auto">
+        <a href="https://xtremerpie-workspace.vercel.app/" target="_blank" rel="noreferrer" className="group relative block overflow-hidden rounded-[32px] border border-cyan-300/30 bg-gradient-to-br from-cyan-400/15 via-blue-500/10 to-purple-500/15 p-8 md:p-12 shadow-[0_0_70px_rgba(34,211,238,0.12)] hover:border-cyan-300/60 transition-all duration-300">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl group-hover:bg-cyan-300/25 transition-all" />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="max-w-3xl">
+              <p className="text-cyan-300 text-xs sm:text-sm font-bold tracking-[0.3em] uppercase">Official App Hub · Now Live</p>
+              <h3 className="mt-3 text-3xl md:text-5xl font-extrabold text-white">One place for my apps, tools & creations.</h3>
+              <p className="mt-4 text-gray-300 text-base md:text-lg leading-relaxed">Explore project details, supported platforms, updates and available downloads. Visit the workspace to discover desktop apps, web apps and ongoing builds—including Xtreme AI Browser and RAPHAEL AI.</p>
+              <div className="mt-6 flex flex-wrap gap-2 text-sm">
+                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-cyan-200">Desktop Apps</span>
+                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-cyan-200">Web Apps</span>
+                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-cyan-200">Project Updates</span>
+                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-cyan-200">Downloads</span>
+              </div>
+            </div>
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-3 rounded-2xl bg-cyan-300 px-7 py-4 text-base font-extrabold text-black shadow-[0_0_35px_rgba(34,211,238,0.35)] group-hover:translate-x-1 transition-transform">Explore Workspace <span aria-hidden="true">↗</span></span>
+              <p className="mt-3 text-center text-xs text-gray-400">xtremerpie-workspace.vercel.app</p>
+            </div>
+          </div>
+        </a>
       </section>
 
       {/* About */}
