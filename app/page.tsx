@@ -16,6 +16,20 @@ const labs = [
   ['VYRXONE FORGE','A control centre for developer projects.','IN DEVELOPMENT','gold','https://github.com/Xtremerpie'],
   ['DEVELOPER STARTER KIT','A head start for other builders.','PROJECT','green','https://whop.com/xtremerpie-labs/'],
 ];
+const moreLinks = [
+  ['XYTH BOT','Discord automation','https://github.com/Xtremerpie/Xyth'],
+  ['HEXORPIE','Minecraft assistant','https://github.com/Xtremerpie/Hexorpie'],
+  ['XYTHERIA / ECLIPSE','Game development','https://github.com/Xtremerpie/ECLIPSE'],
+  ['MANAPIE','Desktop productivity','https://github.com/Xtremerpie/Manapie'],
+  ['AIZEL','Personal AI concept','https://github.com/Xtremerpie/AIZEL'],
+  ['TAMERS FRONTIER','Browser game','https://tamers-frontier-game.vercel.app/'],
+  ['WILDMOOR','Survival game','https://survival-game-alpha.vercel.app/'],
+  ['HILL CLIMB','Arcade game','https://hillclimb-rose.vercel.app/'],
+  ['TURBO DRIFT','Racing game','https://turbodrift-gold.vercel.app/'],
+  ['DAILY COMMANDER','Web application','https://daily-commander.vercel.app/'],
+  ['FOCUSHEIST','Focus application','https://focusheist.netlify.app/'],
+  ['CLASSBOARD','Study workspace','https://classboard-vert.vercel.app/'],
+];
 const socials = [
   ['GITHUB','https://github.com/Xtremerpie'],['X','https://x.com/Xtremerpie'],['DISCORD','https://discord.com/invite/HVkaVjC3xA'],['WORKSPACE','https://xtremerpie-workspace.vercel.app/'],['KISAAN SHIELD','https://kisaan-shield.vercel.app/']
 ];
@@ -59,9 +73,10 @@ export default function Portfolio() {
       <div className="about-bottom" data-reveal><div className="manifesto"><span className="quote-mark">“</span><h3>Curiosity is the starting point.<br/><em>Building is the answer.</em></h3><p>From AI systems and desktop software to games and useful tools, I like understanding how things work — then making my own version of what could exist.</p></div><div className="skills"><p className="eyebrow">SKILLS — THE TOOLKIT</p><div className="skill-grid">{[['INTERFACES','React · Next.js · TypeScript'],['DESKTOP','Electron · Python · PySide6'],['MOBILE','Kotlin · Compose'],['DATA + AI','SQLite · Supabase · AI APIs']].map(s=><div key={s[0]}><b>{s[0]}</b><span>{s[1]}</span></div>)}</div></div></div>
     </section>
 
+    <section className="more wrap section" id="more"><div className="section-head" data-reveal><div><p className="eyebrow">02 / MORE FROM THE ARCHIVE</p><h2>Other things<br/>I’ve shipped.</h2></div><p>A few more experiments and live builds from the earlier portfolio, kept accessible rather than discarded.</p></div><div className="more-grid">{moreLinks.map((l,i)=><a href={l[2]} target="_blank" rel="noreferrer" className="more-link" key={l[0]} data-reveal><span>0{i+1}</span><b>{l[0]}</b><small>{l[1]}</small><i>↗</i></a>)}</div></section>
     <section className="labs wrap section" id="labs"><div className="section-head" data-reveal><div><p className="eyebrow">03 / LABORATORY</p><h2>Still becoming.</h2></div><p>Experiments, concepts and work in progress, shown as they are. Not every idea is finished — that’s the point.</p></div><div className="lab-list">{labs.map((l,i)=><a href={l[4]} target="_blank" rel="noreferrer" className="lab-row" key={l[0]} data-reveal><span className="lab-no">X—0{i+1}</span><b>{l[0]}</b><span className="lab-desc">{l[1]}</span><span className={'status '+l[3]}><i/>{l[2]}</span><span className="lab-arrow">↗</span></a>)}</div></section>
 
-    <section className="contact wrap" id="contact" data-reveal><p className="eyebrow">04 / CONTACT</p><h2>LET’S BUILD SOMETHING<br/><em>IMPOSSIBLE.</em></h2><a className="button outline" href="mailto:hello@xtremerpie.dev">Start a conversation ↗</a><div className="contact-links">{socials.map(s=><a key={s[0]} href={s[1]} target="_blank" rel="noreferrer">{s[0]} ↗</a>)}</div></section>
+    <section className="contact wrap" id="contact" data-reveal><p className="eyebrow">04 / CONTACT</p><h2>LET’S BUILD SOMETHING<br/><em>IMPOSSIBLE.</em></h2><a className="button outline" href="https://github.com/Xtremerpie" target="_blank" rel="noreferrer">Start a conversation ↗</a><div className="contact-links">{socials.map(s=><a key={s[0]} href={s[1]} target="_blank" rel="noreferrer">{s[0]} ↗</a>)}</div></section>
     <footer className="footer wrap"><a className="brand" href="#top"><span className="brand-symbol">X</span><span>XTREMERPIE<small>BUILDING TECHNOLOGY. CREATING POSSIBILITIES.</small></span></a><span>© 2027 XTREMERPIE</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>;
 }
