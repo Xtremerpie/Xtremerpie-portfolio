@@ -4,6 +4,13 @@ import { useEffect, useState } from 'react';
 
 const workspace = 'https://xtremerpie-workspace.vercel.app/';
 
+const particlePoints = Array.from({length:9},(_,row)=>Array.from({length:9},(_,col)=>({row,col})).filter(({row,col})=>Math.abs(row-col)<=1||Math.abs(row+col-8)<=1)).flat();
+function ParticleMark({hero=false}:{hero?:boolean}) {
+  return <span className={hero?'particle-mark particle-mark-hero':'particle-mark'} aria-hidden="true">
+    {particlePoints.map(({row,col},i)=><i key={i} style={{'--r':row,'--c':col} as React.CSSProperties}/>)}
+  </span>;
+}
+
 const projects = [
   { id:'01', name:'Xtreme AI Browser', type:'DESKTOP / AI / PRIVACY', desc:'A desktop browser concept bringing useful AI assistance, multi-account browsing and privacy controls into one focused experience.', mark:'XB', href:'https://github.com/Xtremerpie/xtreme-ai-browser', tags:['Electron','TypeScript','AI','Privacy'], status:'ACTIVE BUILD' },
   { id:'02', name:'ZERO OS', type:'SYSTEMS / PERFORMANCE', desc:'A from-scratch lightweight gaming OS exploration built around responsiveness, low-resource hardware and a distinct system identity.', mark:'Z', href:'https://github.com/Xtremerpie/ZERO-OS', tags:['Operating systems','C / C++','QEMU'], status:'IN DEVELOPMENT' },
@@ -104,7 +111,7 @@ export default function Portfolio() {
     <div className="ambient ambient-one" aria-hidden="true" /><div className="ambient ambient-two" aria-hidden="true" />
 
     <header className="nav-shell">
-      <a className="brand" href="#top"><span className="brand-icon">X<span>.</span></span><span>XTREMERPIE<small>INDEPENDENT BUILDER / INDIA</small></span></a>
+      <a className="brand" href="#top"><span className="brand-icon"><ParticleMark/></span><span>XTREMERPIE<small>INDEPENDENT BUILDER / INDIA</small></span></a>
       <button className="mobile-menu" onClick={()=>setMenu(!menu)}>{menu?'CLOSE −':'MENU +'}</button>
       <nav className={menu?'nav-links open':'nav-links'}>
         <a href="#about" onClick={()=>setMenu(false)}>ABOUT</a><a href="#projects" onClick={()=>setMenu(false)}>PROJECTS</a><a href="#stack" onClick={()=>setMenu(false)}>STACK</a><a href="#index" onClick={()=>setMenu(false)}>INDEX</a><a href="#contact" onClick={()=>setMenu(false)}>CONTACT</a>
@@ -122,7 +129,7 @@ export default function Portfolio() {
       </div>
       <div className="hero-visual" aria-label="Abstract Xtremerpie geometric emblem">
         <div className="visual-grid" /><div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" /><div className="visual-orbit orbit-c" />
-        <div className="visual-x"><span /><i /></div><div className="visual-diamond d-a" /><div className="visual-diamond d-b" />
+        <div className="particle-emblem"><ParticleMark hero/></div><div className="visual-diamond d-a" /><div className="visual-diamond d-b" />
         <div className="visual-caption caption-a">XT / FORM 001</div><div className="visual-caption caption-b">ENGINEERED BY CURIOSITY</div><div className="visual-coordinate">31° N — 75° E</div>
       </div>
     </section>
@@ -174,6 +181,6 @@ export default function Portfolio() {
 
     <section className="contact-section" id="contact" data-reveal><p className="eyebrow">06 / FIND ME ELSEWHERE</p><h2>Follow the work.<br/><em>See what’s next.</em></h2><p>Explore the repositories, follow project updates or join the community.</p><div className="social-grid">{socials.map(s=><a href={s[2]} target="_blank" rel="noreferrer" key={s[0]}><span><b>{s[0]}</b><small>{s[1]}</small></span><i>↗</i></a>)}</div><a className="contact-workspace" href={workspace} target="_blank" rel="noreferrer">THE WORKSPACE IS THE MAIN HUB — OPEN IT HERE ↗</a></section>
 
-    <footer className="footer"><a className="brand" href="#top"><span className="brand-icon">X<span>.</span></span><span>XTREMERPIE<small>BUILDING TECHNOLOGY. CREATING POSSIBILITIES.</small></span></a><span>© 2027 / BUILT THROUGH CURIOSITY</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer className="footer"><a className="brand" href="#top"><span className="brand-icon">X<span>.</span></span><span>XTREMERPIE<small>BUILDING TECHNOLOGY. CREATING POSSIBILITIES.</small></span></a><span>© 2026 / BUILT THROUGH CURIOSITY</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>;
 }
