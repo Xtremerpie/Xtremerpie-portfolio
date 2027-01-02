@@ -1,5 +1,7 @@
 'use client';
 
+import BrowserRelease from './browser-release';
+
 import { useEffect, useState } from 'react';
 
 const workspace = 'https://xtremerpie-workspace.vercel.app/';
@@ -145,6 +147,8 @@ export default function Portfolio() {
       <div className="workspace-bottom"><span>APPLICATIONS / RELEASES / PROJECTS</span><span>THE CENTRAL HUB <b>↗</b></span></div>
       <div className="workspace-orbit" aria-hidden="true" />
     </section>
+
+    <BrowserRelease />
 
     <section className="section about-section" id="about">
       <div className="section-label" data-reveal><span>01 / PROFILE</span><span>THE PERSON BEHIND THE BUILDS</span></div>
